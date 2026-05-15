@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>جمال أسامة السروي — مخرج ومنتج سينمائي</title>
+  <link href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5.0.0/index.css" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+  <style>
+    :root {
+      --black: #0A0A0A;
+      --black-soft: #111111;
+      --card: #151515;
+      --card-strong: #1F1F1F;
+      --gold: #C9A84C;
+      --gold-light: #E9D186;
+      --text: #F5F2E9;
+      --muted: #B8B3A5;
+      --border: rgba(201, 168, 76, 0.24);
+      --shadow: 0 18px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, rgba(201, 168, 76, 0.14), transparent 34%), var(--black);
+      color: var(--text);
+      font-family: Cairo, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.8;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: 0.28;
+      z-index: -1;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .gold {
+      color: var(--gold);
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 18px clamp(20px, 5vw, 72px);
+      background: rgba(10, 10, 10, 0.82);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+    }
+
+    .brand {
+      display: grid;
+      gap: 2px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span:last-child {
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px 24px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .hamburger {
+      display: none;
+      color: var(--gold);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: transparent;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+      align-items: center;
+      gap: clamp(36px, 6vw, 84px);
+      padding: clamp(64px, 9vw, 120px) clamp(20px, 6vw, 88px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(201, 168, 76, 0.08);
+      padding: 8px 16px;
+      font-size: 0.88rem;
+      margin-bottom: 20px;
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 22px;
+      font-size: clamp(2.8rem, 7vw, 6.4rem);
+      line-height: 1.05;
+      letter-spacing: -0.06em;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      max-width: 760px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-weight: 800;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #171102;
+      border-color: transparent;
+    }
+
+    .hero-card {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 34px;
+      background: linear-gradient(160deg, rgba(201,168,76,0.14), rgba(21,21,21,0.9));
+      box-shadow: var(--shadow);
+    }
+
+    .hero-image {
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(rgba(0,0,0,0.18), rgba(0,0,0,0.62)), url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=80') center/cover;
+    }
+
+    .hero-card footer {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+    }
+
+    .stat {
+      background: rgba(10, 10, 10, 0.86);
+      padding: 18px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--gold-light);
+      font-size: 1.8rem;
+      line-height: 1.2;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .section {
+      padding: clamp(56px, 8vw, 100px) clamp(20px, 6vw, 88px);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 34px;
+    }
+
+    .section h2 {
+      color: var(--gold-light);
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .section-header p,
+    .about p,
+    .timeline-item p,
+    .film-card p,
+    .award-item p,
+    .skill-card p {
+      color: var(--muted);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.78fr) minmax(0, 1.22fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .about-image,
+    .awards-image {
+      min-height: 420px;
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      background: linear-gradient(rgba(0,0,0,0.12), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1000&q=80') center/cover;
+      box-shadow: var(--shadow);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .film-card,
+    .award-item,
+    .skill-card,
+    .timeline-item,
+    .contact-card {
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: rgba(21, 21, 21, 0.74);
+      box-shadow: 0 14px 40px rgba(0,0,0,0.18);
+    }
+
+    .film-card,
+    .award-item,
+    .skill-card {
+      overflow: hidden;
+    }
+
+    .film-poster,
+    .bts-card img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: var(--card-strong);
+    }
+
+    .card-body {
+      padding: 22px;
+    }
+
+    .card-body h3,
+    .award-item h3,
+    .skill-card h3,
+    .timeline-item h3 {
+      color: var(--text);
+      margin-bottom: 8px;
+      font-size: 1.25rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      margin-bottom: 12px;
+      color: var(--gold-light);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 18px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 24px 28px;
+      border-inline-start: 4px solid var(--gold);
+    }
+
+    .bts-section {
+      padding: clamp(56px, 8vw, 100px) 0;
+      overflow: hidden;
+    }
+
+    .bts-track {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(280px, 390px);
+      gap: 18px;
+      overflow-x: auto;
+      padding: 0 clamp(20px, 6vw, 88px) 16px;
+      scroll-snap-type: x mandatory;
+    }
+
+    .bts-card {
+      scroll-snap-align: start;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: var(--card);
+      overflow: hidden;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(280px, 1.1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .contact-card,
+    .contact-form {
+      padding: 28px;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 12px;
+      color: var(--muted);
+    }
+
+    .contact-form {
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: rgba(21, 21, 21, 0.74);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--gold-light);
+      font-weight: 800;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      margin-bottom: 16px;
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      background: rgba(0,0,0,0.28);
+      padding: 12px 14px;
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .download-btn {
+      position: fixed;
+      left: 24px;
+      bottom: 24px;
+      z-index: 80;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #171102;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 20px;
+      font: inherit;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 14px 36px rgba(201, 168, 76, 0.26);
+    }
+
+    .download-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .scroll-indicator {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 70;
+      color: var(--muted);
+      writing-mode: vertical-rl;
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+    }
+
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      color: var(--gold-light);
+      background: var(--black);
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .loading-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader {
+      width: 58px;
+      height: 58px;
+      border: 3px solid rgba(201, 168, 76, 0.22);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .toast {
+      position: fixed;
+      top: 92px;
+      left: 50%;
+      z-index: 110;
+      min-width: min(92vw, 420px);
+      color: var(--text);
+      text-align: center;
+      background: rgba(21,21,21,0.95);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+      transform: translate(-50%, -20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    footer.site-footer {
+      color: var(--muted);
+      text-align: center;
+      border-top: 1px solid var(--border);
+      padding: 30px 20px;
+    }
+
+    [data-animate] {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    [data-animate].visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: inline-flex;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card footer {
+        grid-template-columns: 1fr;
+      }
+
+      .download-btn {
+        left: 14px;
+        bottom: 14px;
+        padding: 12px 16px;
+      }
+
+      .scroll-indicator {
+        display: none;
+      }
+    }
+
+    /* إضافات CSS للطباعة والـ PDF */
+    @media print {
+      .navbar,
+      .download-btn,
+      .scroll-indicator,
+      .contact-form,
+      .loading-overlay,
+      .toast,
+      .hamburger {
+        display: none !important;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 40px 0;
+      }
+
+      .section {
+        padding: 30px 20px;
+        page-break-inside: avoid;
+      }
+
+      .bts-section {
+        padding: 30px 0;
+      }
+
+      .film-card,
+      .award-item,
+      .skill-card,
+      .timeline-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .film-poster,
+      .about-image,
+      .awards-image,
+      .bts-card img {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        object-fit: contain !important;
+      }
+
+      body {
+        background: #0A0A0A !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .gold,
+      [style*="color:var(--gold)"] {
+        color: #C9A84C !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="loading-overlay" id="loadingOverlay" aria-live="polite" aria-label="جارٍ تحميل الصفحة">
+    <div class="loader" aria-hidden="true"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <nav class="navbar" id="navbar" aria-label="التنقل الرئيسي">
+    <a class="brand" href="#home">
+      <span>جمال أسامة السروي</span>
+      <span>مخرج ومنتج سينمائي</span>
+    </a>
+    <div class="nav-links">
+      <a href="#about">نبذة</a>
+      <a href="#works">الأعمال</a>
+      <a href="#awards">الجوائز</a>
+      <a href="#process">الخبرة</a>
+      <a href="#contact">تواصل</a>
+    </div>
+    <button class="hamburger" type="button" aria-label="فتح القائمة">القائمة</button>
+  </nav>
+
+  <main id="portfolio">
+    <section class="hero" id="home">
+      <div data-animate>
+        <span class="eyebrow">سينما مستقلة · إنتاج بصري · سرد إنساني</span>
+        <h1>جمال أسامة <span class="gold">السروي</span></h1>
+        <p>صانع أفلام يطوّر أعمالاً تجمع بين الحس الوثائقي والبناء الدرامي، مع تركيز على القصص العربية المعاصرة واللغة البصرية الهادئة ذات الأثر العميق.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#works">استعراض الأعمال</a>
+          <a class="btn" href="#contact">طلب تعاون</a>
+        </div>
+      </div>
+
+      <aside class="hero-card" data-animate>
+        <div class="hero-image" role="img" aria-label="كاميرا سينمائية في موقع تصوير"></div>
+        <footer>
+          <div class="stat"><strong data-counter="12">0</strong><span>عملاً بصرياً</span></div>
+          <div class="stat"><strong data-counter="8">0</strong><span>سنوات خبرة</span></div>
+          <div class="stat"><strong data-counter="5">0</strong><span>مشاركات ومهرجانات</span></div>
+        </footer>
+      </aside>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="section-header" data-animate>
+        <div>
+          <h2>نبذة مهنية</h2>
+          <p>رؤية إخراجية تهتم بالتفاصيل الصغيرة التي تصنع ذاكرة المشهد.</p>
+        </div>
+      </div>
+      <div class="about-grid">
+        <div class="about-image" role="img" aria-label="عدسة كاميرا سينمائية" data-animate></div>
+        <div data-animate>
+          <p>يعمل جمال أسامة السروي على تطوير وإنتاج أفلام قصيرة ووثائقية وفيديوهات فنية، بدءاً من البحث والمعالجة وحتى إدارة التصوير والمونتاج النهائي.</p>
+          <p>يعتمد أسلوبه على بناء الثقة مع الشخصيات، وتوظيف الضوء الطبيعي، وتصميم إيقاع بصري يترك مساحة للمشاهد كي يشارك في صناعة المعنى.</p>
+          <div class="cards-grid">
+            <article class="skill-card"><div class="card-body"><h3>إخراج</h3><p>قيادة الرؤية الفنية، إدارة الأداء، وبناء المشاهد.</p></div></article>
+            <article class="skill-card"><div class="card-body"><h3>إنتاج</h3><p>تخطيط الميزانية، الجداول، وإدارة فرق العمل.</p></div></article>
+            <article class="skill-card"><div class="card-body"><h3>ما بعد الإنتاج</h3><p>متابعة المونتاج، التصحيح اللوني، وتجهيز النسخ.</p></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="works">
+      <div class="section-header" data-animate>
+        <div>
+          <h2>مختارات من الأعمال</h2>
+          <p>نماذج قابلة للتحديث من الأفلام والمشاريع البصرية.</p>
+        </div>
+      </div>
+      <div class="cards-grid" id="worksGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="section" id="awards">
+      <div class="section-header" data-animate>
+        <div>
+          <h2>تقدير ومشاركات</h2>
+          <p>محطات مهنية تعكس حضور الأعمال في مساحات عرض مختلفة.</p>
+        </div>
+      </div>
+      <div class="cards-grid">
+        <article class="award-item" data-animate><div class="card-body"><span class="tag">2025</span><h3>عرض خاص</h3><p>تنظيم عرض مستقل ونقاش مفتوح حول صناعة الفيلم القصير.</p></div></article>
+        <article class="award-item" data-animate><div class="card-body"><span class="tag">2024</span><h3>اختيار رسمي</h3><p>مشاركة في برنامج أفلام عربية قصيرة ضمن فعالية ثقافية.</p></div></article>
+        <article class="award-item" data-animate><div class="card-body"><span class="tag">2023</span><h3>ورشة تطوير</h3><p>تطوير معالجة وثائقية مع مرشدين متخصصين في السرد البصري.</p></div></article>
+      </div>
+    </section>
+
+    <section class="bts-section" aria-labelledby="btsTitle">
+      <div class="section-header section" data-animate>
+        <div>
+          <h2 id="btsTitle">خلف الكواليس</h2>
+          <p>لقطات من مواقع التصوير والتحضير، مع معالجة صور YouTube الخارجية عند تصدير PDF.</p>
+        </div>
+      </div>
+      <div class="bts-track">
+        <article class="bts-card" data-animate><img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=900&q=80" alt="قاعة سينما"><div class="card-body"><h3>تحضير العرض</h3></div></article>
+        <article class="bts-card" data-animate><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="ضوء طبيعي في موقع تصوير"><div class="card-body"><h3>بحث بصري</h3></div></article>
+        <article class="bts-card" data-animate><img src="https://img.youtube.com/vi/dQw4w9WgXcQ/hqdefault.jpg" alt="صورة مصغرة لفيديو"><div class="card-body"><h3>مرجع فيديو</h3></div></article>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="section-header" data-animate>
+        <div>
+          <h2>من الفكرة إلى النسخة النهائية</h2>
+          <p>منهج عملي يسهّل التعاون ويضمن وضوح كل مرحلة إنتاجية.</p>
+        </div>
+      </div>
+      <div class="timeline">
+        <article class="timeline-item" data-animate><span class="tag">01</span><h3>بحث وتطوير</h3><p>جمع المراجع، صياغة المعالجة، وتحديد زاوية الحكاية.</p></article>
+        <article class="timeline-item" data-animate><span class="tag">02</span><h3>إنتاج وتصوير</h3><p>إدارة فريق العمل، ضبط الجدول، وتنفيذ الرؤية البصرية.</p></article>
+        <article class="timeline-item" data-animate><span class="tag">03</span><h3>مونتاج وتسليم</h3><p>تنقيح الإيقاع، ضبط الصوت واللون، وتجهيز ملفات العرض.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="section-header" data-animate>
+        <div>
+          <h2>تواصل وتعاون</h2>
+          <p>للمشاريع الجديدة، عروض المهرجانات، أو طلب نسخة PDF من الملف.</p>
+        </div>
+      </div>
+      <div class="contact-grid">
+        <article class="contact-card" data-animate>
+          <h3>بيانات التواصل</h3>
+          <div class="contact-list">
+            <span>البريد: hello@gamalelserwy.example</span>
+            <span>الهاتف: +20 100 000 0000</span>
+            <span>الموقع: القاهرة · متاح للتعاون عن بُعد</span>
+          </div>
+        </article>
+        <form class="contact-form" data-animate>
+          <label for="name">الاسم</label>
+          <input id="name" name="name" type="text" placeholder="اكتب اسمك">
+          <label for="message">الرسالة</label>
+          <textarea id="message" name="message" placeholder="اكتب تفاصيل المشروع"></textarea>
+          <button class="btn btn-primary" type="button" onclick="showToast('تم تسجيل رسالتك تجريبياً.')">إرسال تجريبي</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <button class="download-btn" type="button" onclick="downloadPDF()" aria-label="تحميل البورتفوليو بصيغة PDF">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+      <polyline points="7 10 12 15 17 10"/>
+      <line x1="12" y1="15" x2="12" y2="3"/>
+    </svg>
+    تحميل PDF
+  </button>
+  <div class="scroll-indicator">مرّر للأسفل</div>
+
+  <footer class="site-footer">
+    © <span id="year"></span> جمال أسامة السروي — ملف أعمال سينمائي.
+  </footer>
+
+  <script>
+    const works = [
+      {
+        title: 'مدينة هادئة',
+        type: 'فيلم قصير',
+        description: 'حكاية بصرية عن العزلة والبحث عن إشارة إنسانية داخل إيقاع المدينة.',
+        image: 'https://images.unsplash.com/photo-1505686994434-e3cc5abf1330?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        title: 'ما قبل اللقطة',
+        type: 'وثائقي قصير',
+        description: 'رحلة داخل كواليس فريق مستقل يحاول إنجاز فيلمه الأول بإمكانات محدودة.',
+        image: 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=900&q=80'
+      },
+      {
+        title: 'ضوء آخر الليل',
+        type: 'فيديو فني',
+        description: 'تجربة تعتمد على الضوء والظل لاستكشاف ذاكرة المكان بعد انتهاء اليوم.',
+        image: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=80'
+      }
+    ];
+
+    function renderWorks() {
+      const worksGrid = document.getElementById('worksGrid');
+      if (!worksGrid) return;
+
+      worksGrid.innerHTML = works.map(work => `
+        <article class="film-card" data-animate>
+          <img class="film-poster" src="${work.image}" alt="ملصق ${work.title}" crossorigin="anonymous">
+          <div class="card-body">
+            <span class="tag">${work.type}</span>
+            <h3>${work.title}</h3>
+            <p>${work.description}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+
+      toast.textContent = message;
+      toast.classList.add('show');
+      window.clearTimeout(showToast.timeoutId);
+      showToast.timeoutId = window.setTimeout(() => {
+        toast.classList.remove('show');
+      }, 4200);
+    }
+
+    function animateCounters() {
+      document.querySelectorAll('[data-counter]').forEach(counter => {
+        const target = Number(counter.dataset.counter || 0);
+        const duration = 1200;
+        const startTime = performance.now();
+
+        function tick(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          counter.textContent = Math.round(target * progress).toLocaleString('ar-EG');
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+
+        requestAnimationFrame(tick);
+      });
+    }
+
+    function handleScrollAnimations() {
+      const animatedElements = document.querySelectorAll('[data-animate]');
+      if (!('IntersectionObserver' in window)) {
+        animatedElements.forEach(el => el.classList.add('visible'));
+        return;
+      }
+
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+
+      animatedElements.forEach(el => observer.observe(el));
+    }
+
+    function restoreDisplays(elements, originalDisplays) {
+      elements.forEach((el, index) => {
+        el.style.display = originalDisplays[index];
+      });
+    }
+
+    // دالة downloadPDF المُحدّثة بالكامل
+    function downloadPDF() {
+      showToast('⏳ جارٍ تحضير ملف PDF...');
+
+      if (typeof html2pdf !== 'function') {
+        showToast('❌ مكتبة PDF لم تكتمل بعد، حاول مرة أخرى خلال لحظات.');
+        return;
+      }
+
+      // إخفاء العناصر غير المرغوبة
+      const elementsToHide = [
+        document.getElementById('navbar'),
+        document.querySelector('.download-btn'),
+        document.querySelector('.scroll-indicator'),
+        document.querySelector('.contact-form'),
+        document.querySelector('.loading-overlay'),
+        document.querySelector('.toast')
+      ].filter(el => el !== null);
+
+      const originalDisplays = elementsToHide.map(el => el.style.display);
+      elementsToHide.forEach(el => { el.style.display = 'none'; });
+
+      // إعدادات html2pdf المحسّنة للصور والـ CORS
+      const opt = {
+        margin: [10, 10, 10, 10],
+        filename: 'Gamal_Osama_El_Serwy_Portfolio.pdf',
+        image: { type: 'jpeg', quality: 0.95 },
+        html2canvas: {
+          scale: 2,
+          useCORS: true,
+          allowTaint: true,
+          letterRendering: true,
+          backgroundColor: '#0A0A0A',
+          scrollY: 0,
+          scrollX: 0,
+          logging: false
+        },
+        jsPDF: {
+          unit: 'mm',
+          format: 'a4',
+          orientation: 'portrait',
+          putOnlyUsedFonts: true
+        },
+        pagebreak: {
+          mode: ['css', 'legacy'],
+          before: '.section',
+          avoid: ['.film-card', '.award-item', '.skill-card', '.timeline-item']
+        }
+      };
+
+      // انتظار تحميل جميع الصور
+      const images = Array.from(document.images).filter(img => !img.complete);
+      const imagePromises = images.map(img => new Promise(resolve => {
+        img.onload = resolve;
+        img.onerror = resolve;
+      }));
+
+      Promise.all(imagePromises).then(() => {
+        // تأخير إضافي لصور YouTube الخارجية
+        setTimeout(() => {
+          html2pdf()
+            .set(opt)
+            .from(document.body)
+            .save()
+            .then(() => {
+              restoreDisplays(elementsToHide, originalDisplays);
+              showToast('✅ تم تحميل البورتفوليو بنجاح!');
+            })
+            .catch(err => {
+              console.error('PDF Error:', err);
+              showToast('❌ حدث خطأ: ' + err.message);
+              restoreDisplays(elementsToHide, originalDisplays);
+            });
+        }, 2000);
+      });
+    }
+
+    // دالة معالجة صور YouTube لتجنب CORS
+    function fixYouTubeImages() {
+      document.querySelectorAll('img[src*="youtube.com"], img[src*="ytimg.com"]').forEach(img => {
+        img.setAttribute('crossorigin', 'anonymous');
+        img.onerror = function handleYouTubeImageError() {
+          this.src = 'https://via.placeholder.com/480x270/151515/C9A84C?text=Video+Thumbnail';
+        };
+      });
+    }
+
+    // تحميل الصفحة
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loadingOverlay')?.classList.add('hidden');
+      }, 1500);
+
+      if (typeof renderWorks === 'function') renderWorks();
+      setTimeout(() => {
+        if (typeof animateCounters === 'function') animateCounters();
+      }, 1000);
+
+      if (typeof handleScrollAnimations === 'function') handleScrollAnimations();
+      fixYouTubeImages();
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear().toString();
+  </script>
+</body>
+</html>
